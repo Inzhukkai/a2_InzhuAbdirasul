@@ -11,8 +11,6 @@ const validateProfile = (req, res, next) => {
             message: "All fields are required"
         });
     }
-
     next();
 };
-
 module.exports = validateProfile;
