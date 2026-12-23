@@ -1,14 +1,9 @@
 const profiles = require("../models/profileModel");
-
-// GET all profiles
 const getAllProfiles = (req, res) => {
     res.json(profiles);
 };
-
-// GET profile by ID
 const getProfileById = (req, res) => {
     const id = Number(req.params.id);
-
     const profile = profiles.find((p) => p.id === id);
 
     if (!profile) {
@@ -16,11 +11,8 @@ const getProfileById = (req, res) => {
             message: "Profile not found"
         });
     }
-
     res.json(profile);
 };
-
-// POST - create a new profile
 const createProfile = (req, res) => {
     const newProfile = {
         id: profiles.length > 0
@@ -31,16 +23,11 @@ const createProfile = (req, res) => {
         title: req.body.title,
         biography: req.body.biography
     };
-
     profiles.push(newProfile);
-
     res.status(201).json(newProfile);
 };
-
-// PUT - update a profile
 const updateProfile = (req, res) => {
     const id = Number(req.params.id);
-
     const profile = profiles.find((p) => p.id === id);
 
     if (!profile) {
@@ -48,7 +35,6 @@ const updateProfile = (req, res) => {
             message: "Profile not found"
         });
     }
-
     profile.name = req.body.name;
     profile.email = req.body.email;
     profile.title = req.body.title;
@@ -56,11 +42,8 @@ const updateProfile = (req, res) => {
 
     res.json(profile);
 };
-
-// DELETE - delete a profile
 const deleteProfile = (req, res) => {
     const id = Number(req.params.id);
-
     const index = profiles.findIndex((p) => p.id === id);
 
     if (index === -1) {
@@ -68,14 +51,11 @@ const deleteProfile = (req, res) => {
             message: "Profile not found"
         });
     }
-
     profiles.splice(index, 1);
-
     res.json({
         message: "Profile deleted successfully"
     });
 };
-
 module.exports = {
     getAllProfiles,
     getProfileById,
